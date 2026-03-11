@@ -1,0 +1,63 @@
+[filters.npm-run]
+description = "Compact npm run: strip script echo lines"
+match_command = "^npm\\s+run"
+strip_ansi = true
+strip_lines_matching = [
+  "^> .+@.+ ",
+  "^\\s*$",
+]
+max_lines = 40
+
+[filters.npm-install]
+description = "Compact npm install output"
+match_command = "^npm\\s+(install|i|ci)\\b"
+strip_ansi = true
+match_output = [
+  { pattern = "(?s).*up to date.*", message = "✓ up to date" },
+]
+strip_lines_matching = [
+  "^npm warn ",
+  "^\\s*$",
+]
+replace = [
+  { pattern = "^(npm http fetch .+)", replacement = "" },
+]
+max_lines = 15
+
+[filters.npx]
+description = "Compact npx output"
+match_command = "^npx\\s+"
+strip_ansi = true
+max_lines = 50
+
+[filters.pnpm-list]
+description = "Compact pnpm list output"
+match_command = "^pnpm\\s+(list|ls)"
+strip_ansi = true
+strip_lines_matching = [
+  "^Legend:",
+  "^\\s+\\w+:\\s+.+\\(legend\\)",
+]
+truncate_lines_at = 100
+max_lines = 40
+
+[filters.pnpm-install]
+description = "Compact pnpm install output"
+match_command = "^pnpm\\s+(install|i|add)\\b"
+strip_ansi = true
+match_output = [
+  { pattern = "(?s).*Already up to date.*", message = "✓ up to date" },
+]
+strip_lines_matching = [
+  "^Packages: ",
+  "^Progress:",
+  "^\\s*$",
+]
+max_lines = 15
+
+[filters.pnpm-outdated]
+description = "Compact pnpm outdated output"
+match_command = "^pnpm\\s+outdated"
+strip_ansi = true
+truncate_lines_at = 100
+max_lines = 40

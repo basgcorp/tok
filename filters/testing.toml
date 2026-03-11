@@ -1,0 +1,53 @@
+[filters.test]
+description = "Generic test filter: strip passing tests, keep failures and summary"
+match_command = "^(test|make\\s+test)"
+strip_ansi = true
+strip_lines_matching = [
+  "^\\s*$",
+  "^\\s+✓ ",
+  "^\\s+PASS ",
+  "^\\s+ok ",
+  "^\\s+\\.+$",
+]
+max_lines = 50
+
+[filters.err]
+description = "Keep only error/warning/fail lines"
+match_command = "^err\\b"
+strip_ansi = true
+keep_lines_matching = [
+  "[Ee]rror",
+  "ERROR",
+  "[Ww]arning",
+  "WARN",
+  "[Ff]ail",
+  "FAIL",
+]
+max_lines = 40
+
+[filters.vitest]
+description = "Compact vitest output: keep failures and summary"
+match_command = "vitest"
+strip_ansi = true
+match_output = [
+  { pattern = "(?s).*Tests\\s+\\d+ passed.*0 failed.*", message = "✓ tests passed" },
+]
+strip_lines_matching = [
+  "^ ✓ ",
+  "^\\s+✓ ",
+  "^stdout | ",
+  "^\\s*$",
+]
+max_lines = 50
+
+[filters.playwright]
+description = "Compact Playwright test output"
+match_command = "playwright\\s+test"
+strip_ansi = true
+strip_lines_matching = [
+  "slow test file",
+  "^\\s*$",
+  "^\\s+✓ ",
+  "^\\s+✓ \\[",
+]
+max_lines = 50

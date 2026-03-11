@@ -1,0 +1,157 @@
+[filters.git-status]
+description = "Compact git status: strip hints, keep file listings"
+match_command = "^git\\s+status"
+strip_ansi = true
+replace = [
+  { pattern = "^On branch (.+)", replacement = "Branch: $1" },
+]
+match_output = [
+  { pattern = "(?s).*nothing to commit, working tree clean.*", message = "✓ clean" },
+]
+strip_lines_matching = [
+  "^\\s*$",
+  "^\\s*\\(use \"git ",
+  "^Changes to be committed:",
+  "^Changes not staged for commit:",
+  "^Untracked files:",
+  "^no changes added to commit",
+]
+truncate_lines_at = 120
+max_lines = 40
+
+[filters.git-diff]
+description = "Compact git diff: strip noise, keep hunks and changes"
+match_command = "^git\\s+(diff|stash\\s+show)"
+strip_ansi = true
+strip_lines_matching = [
+  "^similarity index",
+  "^index [0-9a-f]",
+  "^mode ",
+  "^old mode ",
+  "^new mode ",
+  "^rename from ",
+  "^rename to ",
+]
+keep_lines_matching = [
+  "^diff --git",
+  "^---",
+  "^\\+\\+\\+",
+  "^@@",
+  "^\\+",
+  "^-",
+  "^\\\\ No newline",
+]
+truncate_lines_at = 200
+max_lines = 80
+
+[filters.git-log]
+description = "Compact git log: keep hash + message"
+match_command = "^git\\s+log"
+strip_ansi = true
+strip_lines_matching = [
+  "^Author:",
+  "^Date:",
+  "^Merge:",
+  "^\\s*$",
+]
+replace = [
+  { pattern = "^commit ([0-9a-f]{8})[0-9a-f]+", replacement = "commit $1" },
+]
+truncate_lines_at = 100
+max_lines = 40
+
+[filters.git-show]
+description = "Compact git show: keep commit message and diff"
+match_command = "^git\\s+show"
+strip_ansi = true
+strip_lines_matching = [
+  "^similarity index",
+  "^index [0-9a-f]",
+  "^mode ",
+  "^old mode ",
+  "^new mode ",
+]
+replace = [
+  { pattern = "^commit ([0-9a-f]{8})[0-9a-f]+", replacement = "commit $1" },
+]
+max_lines = 80
+
+[filters.git-push]
+description = "Compact git push output"
+match_command = "^git\\s+push"
+strip_ansi = true
+match_output = [
+  { pattern = "(?s).*Everything up-to-date.*", message = "✓ up to date" },
+]
+strip_lines_matching = [
+  "^remote: Resolving deltas",
+  "^remote: Compressing",
+  "^remote: Counting",
+  "^Writing objects:",
+  "^Compressing objects:",
+  "^Counting objects:",
+  "^Delta compression",
+]
+max_lines = 10
+
+[filters.git-pull]
+description = "Compact git pull output"
+match_command = "^git\\s+pull"
+strip_ansi = true
+match_output = [
+  { pattern = "(?s).*Already up to date\\.?.*", message = "✓ up to date" },
+]
+strip_lines_matching = [
+  "^remote: Resolving deltas",
+  "^remote: Compressing",
+  "^remote: Counting",
+  "^Unpacking objects:",
+  "^remote: Enumerating",
+]
+max_lines = 15
+
+[filters.git-branch]
+description = "Compact git branch listing"
+match_command = "^git\\s+branch"
+strip_ansi = true
+replace = [
+  { pattern = "\\s+->\\s+\\S+", replacement = "" },
+]
+truncate_lines_at = 80
+max_lines = 30
+
+[filters.git-fetch]
+description = "Compact git fetch output"
+match_command = "^git\\s+fetch"
+strip_ansi = true
+match_output = [
+  { pattern = "^\\s*$", message = "✓ fetched" },
+]
+strip_lines_matching = [
+  "^remote: Counting",
+  "^remote: Compressing",
+  "^remote: Total",
+  "^Receiving objects:",
+  "^Resolving deltas:",
+  "^Unpacking objects:",
+]
+on_empty = "✓ fetched"
+max_lines = 10
+
+[filters.git-add]
+description = "Compact git add output"
+match_command = "^git\\s+add"
+strip_ansi = true
+on_empty = "✓ staged"
+
+[filters.git-commit]
+description = "Compact git commit: keep summary"
+match_command = "^git\\s+commit"
+strip_ansi = true
+head_lines = 3
+
+[filters.git-stash]
+description = "Compact git stash output"
+match_command = "^git\\s+stash"
+strip_ansi = true
+max_lines = 20

@@ -1,0 +1,49 @@
+[filters.log]
+description = "Compact log output: collapse repeated lines, keep tail"
+match_command = "\\.(log|txt)$"
+strip_ansi = true
+replace = [
+  { pattern = "(^.+)\\n(\\1\\n)+", replacement = "$1\n[... repeated lines collapsed]" },
+]
+tail_lines = 30
+max_lines = 50
+
+[filters.env]
+description = "Compact env output"
+match_command = "^(env|printenv)\\b"
+strip_lines_matching = [
+  "^\\s*$",
+]
+truncate_lines_at = 100
+max_lines = 50
+
+[filters.summary]
+description = "Generic summary filter: head only"
+match_command = "^summary\\b"
+strip_ansi = true
+head_lines = 20
+max_lines = 30
+
+[filters.make-build]
+description = "Compact make output: strip directory lines, keep errors"
+match_command = "^make\\b"
+strip_ansi = true
+strip_lines_matching = [
+  "^make\\[\\d+\\]: Entering directory",
+  "^make\\[\\d+\\]: Leaving directory",
+  "^make\\[\\d+\\]: Nothing to be done",
+  "^\\s*$",
+]
+max_lines = 40
+
+[filters.deps]
+description = "Compact dependency listing"
+match_command = "^(deps|dependencies)\\b"
+truncate_lines_at = 100
+max_lines = 40
+
+[filters.json]
+description = "Compact JSON output"
+match_command = "\\.(json)$"
+truncate_lines_at = 120
+max_lines = 50

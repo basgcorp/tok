@@ -1,0 +1,42 @@
+[filters.tsc]
+description = "Compact TypeScript compiler output"
+match_command = "^(tsc|npx\\s+tsc)"
+strip_ansi = true
+replace = [
+  { pattern = "message TS(\\d+): ", replacement = "TS$1: " },
+]
+on_empty = "✓ no errors"
+max_lines = 40
+
+[filters.eslint]
+description = "Compact ESLint output"
+match_command = "^(eslint|npx\\s+eslint)"
+strip_ansi = true
+strip_lines_matching = [
+  "^$",
+  "^✖ ",
+]
+on_empty = "✓ no issues"
+max_lines = 40
+
+[filters.prettier]
+description = "Compact Prettier output"
+match_command = "^(prettier|npx\\s+prettier)"
+strip_ansi = true
+on_empty = "✓ formatted"
+max_lines = 30
+
+[filters.next-build]
+description = "Compact Next.js build output"
+match_command = "^(next\\s+build|npx\\s+next\\s+build)"
+strip_ansi = true
+strip_lines_matching = [
+  "^Creating an optimized",
+  "^Automatically optimizing",
+  "^\\s+info\\s",
+  "^\\s*$",
+  "^Collecting page data",
+  "^Generating static pages",
+  "^Finalizing page optimization",
+]
+max_lines = 50

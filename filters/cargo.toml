@@ -1,0 +1,66 @@
+[filters.cargo-build]
+description = "Compact cargo build: strip compiling lines, keep errors/warnings"
+match_command = "^cargo\\s+build"
+strip_ansi = true
+match_output = [
+  { pattern = "(?s).*Finished.*", message = "✓ build ok" },
+]
+strip_lines_matching = [
+  "^\\s+Compiling ",
+  "^\\s+Downloading ",
+  "^\\s+Downloaded ",
+  "^\\s+Updating ",
+  "^\\s+Blocking ",
+  "^\\s+Waiting ",
+]
+max_lines = 50
+
+[filters.cargo-test]
+description = "Compact cargo test: keep failures and summary"
+match_command = "^cargo\\s+test"
+strip_ansi = true
+strip_lines_matching = [
+  "^\\s+Compiling ",
+  "^\\s+Downloading ",
+  "^\\s+Downloaded ",
+  "^\\s+Running ",
+  "^\\s+Doc-tests ",
+  "^running \\d+ tests?$",
+  "^test .+ \\.\\.\\. ok$",
+]
+max_lines = 50
+
+[filters.cargo-clippy]
+description = "Compact cargo clippy: keep warnings/errors"
+match_command = "^cargo\\s+clippy"
+strip_ansi = true
+strip_lines_matching = [
+  "^\\s+Checking ",
+  "^\\s+Compiling ",
+  "^\\s+Downloading ",
+  "^\\s+Downloaded ",
+  "^\\s+Finished ",
+]
+max_lines = 50
+
+[filters.cargo-check]
+description = "Compact cargo check output"
+match_command = "^cargo\\s+check"
+strip_ansi = true
+match_output = [
+  { pattern = "(?s).*Finished.*", message = "✓ check ok" },
+]
+strip_lines_matching = [
+  "^\\s+Checking ",
+  "^\\s+Compiling ",
+  "^\\s+Downloading ",
+  "^\\s+Downloaded ",
+]
+max_lines = 40
+
+[filters.cargo-fmt]
+description = "Compact cargo fmt output"
+match_command = "^cargo\\s+fmt"
+strip_ansi = true
+on_empty = "✓ formatted"
+max_lines = 30

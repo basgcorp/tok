@@ -1,0 +1,32 @@
+[filters.curl]
+description = "Compact curl output: strip progress, keep response"
+match_command = "^curl\\s+"
+strip_ansi = true
+strip_lines_matching = [
+  "^\\s+% Total",
+  "^\\s+% Received",
+  "^\\s+\\d+\\s+\\d+\\s+\\d+",
+  "^  % Total",
+  "^\\s*Dload\\s+Upload",
+  "^\\s*--:--:--",
+]
+replace = [
+  { pattern = "^\\s*\\d+\\s+\\d+k?\\s+\\d+\\s+\\d+k?\\s+.+--:--:--.+$", replacement = "" },
+]
+max_lines = 50
+
+[filters.wget]
+description = "Compact wget output: strip download progress"
+match_command = "^wget\\s+"
+strip_ansi = true
+strip_lines_matching = [
+  "^\\s+\\d+K\\s",
+  "^\\.\\.\\.",
+  "^Length:",
+  "^Saving to:",
+  "^Resolving ",
+  "^Connecting to ",
+  "^HTTP request sent",
+  "^\\s*$",
+]
+max_lines = 20

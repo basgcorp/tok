@@ -1,0 +1,38 @@
+[filters.ls]
+description = "Compact ls output: strip total line"
+match_command = "^ls\\s+"
+strip_ansi = true
+strip_lines_matching = [
+  "^total \\d+",
+]
+truncate_lines_at = 100
+max_lines = 50
+
+[filters.tree]
+description = "Compact tree output"
+match_command = "^tree\\b"
+strip_ansi = true
+truncate_lines_at = 100
+max_lines = 50
+
+[filters.find]
+description = "Compact find output: strip permission errors"
+match_command = "^find\\s+"
+strip_lines_matching = [
+  "Permission denied",
+  "No such file or directory",
+]
+truncate_lines_at = 120
+max_lines = 50
+
+[filters.diff-file]
+description = "Compact file diff output"
+match_command = "^diff\\s+"
+truncate_lines_at = 200
+max_lines = 80
+
+[filters.wc]
+description = "Compact wc output"
+match_command = "^wc\\s+"
+truncate_lines_at = 80
+max_lines = 20

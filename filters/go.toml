@@ -1,0 +1,38 @@
+[filters.go-test]
+description = "Compact go test: strip RUN lines, keep failures and summary"
+match_command = "^go\\s+test"
+strip_ansi = true
+match_output = [
+  { pattern = "^(ok\\s+.+\\n?)+$", message = "✓ tests passed" },
+]
+strip_lines_matching = [
+  "^=== RUN ",
+  "^=== PAUSE ",
+  "^=== CONT ",
+  "^\\s*$",
+]
+max_lines = 50
+
+[filters.go-build]
+description = "Compact go build output"
+match_command = "^go\\s+build"
+strip_ansi = true
+on_empty = "✓ build ok"
+max_lines = 40
+
+[filters.go-vet]
+description = "Compact go vet output"
+match_command = "^go\\s+vet"
+strip_ansi = true
+on_empty = "✓ vet ok"
+max_lines = 30
+
+[filters.golangci-lint]
+description = "Compact golangci-lint: keep warnings/errors"
+match_command = "^golangci-lint"
+strip_ansi = true
+strip_lines_matching = [
+  "^level=info ",
+  "^INFO ",
+]
+max_lines = 50

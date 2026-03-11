@@ -1,0 +1,85 @@
+[filters.docker-ps]
+description = "Compact docker ps: strip container IDs"
+match_command = "^docker\\s+ps"
+strip_ansi = true
+replace = [
+  { pattern = "^([0-9a-f]{12})\\s+", replacement = "" },
+]
+truncate_lines_at = 120
+max_lines = 30
+
+[filters.docker-images]
+description = "Compact docker images listing"
+match_command = "^docker\\s+images?"
+strip_ansi = true
+truncate_lines_at = 120
+max_lines = 30
+
+[filters.docker-logs]
+description = "Compact docker logs: strip timestamps"
+match_command = "^docker\\s+logs"
+strip_ansi = true
+replace = [
+  { pattern = "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d+Z\\s?", replacement = "" },
+  { pattern = "^\\d{4}-\\d{2}-\\d{2}\\s+\\d{2}:\\d{2}:\\d{2}\\s?", replacement = "" },
+]
+tail_lines = 30
+max_lines = 50
+
+[filters.docker-build]
+description = "Compact docker build: strip progress, keep errors"
+match_command = "^docker\\s+build"
+strip_ansi = true
+match_output = [
+  { pattern = "(?s).*Successfully built.*", message = "✓ built" },
+]
+strip_lines_matching = [
+  "^Step \\d+/\\d+ :",
+  "^ ---> [0-9a-f]",
+  "^ ---> Running in",
+  "^Removing intermediate",
+  "^Sending build context",
+  "^\\s*$",
+]
+max_lines = 40
+
+[filters.docker-compose]
+description = "Compact docker compose output"
+match_command = "^docker[- ]compose"
+strip_ansi = true
+strip_lines_matching = [
+  "^Pulling ",
+  "^Creating ",
+  "^\\s+pulling ",
+  "^\\s+\\.\\.\\.",
+  "^\\s*$",
+]
+max_lines = 30
+
+[filters.kubectl-get]
+description = "Compact kubectl get output"
+match_command = "^kubectl\\s+get"
+strip_ansi = true
+truncate_lines_at = 120
+max_lines = 40
+
+[filters.kubectl-logs]
+description = "Compact kubectl logs: tail recent lines"
+match_command = "^kubectl\\s+logs"
+strip_ansi = true
+tail_lines = 30
+max_lines = 50
+
+[filters.kubectl-describe]
+description = "Compact kubectl describe: keep metadata, strip events"
+match_command = "^kubectl\\s+describe"
+strip_ansi = true
+strip_lines_matching = [
+  "^Events:",
+  "^\\s+Type\\s+Reason",
+  "^\\s+----\\s+------",
+  "^\\s+Normal\\s+",
+  "^\\s+Warning\\s+",
+]
+head_lines = 30
+max_lines = 50

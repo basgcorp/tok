@@ -1,0 +1,23 @@
+[filters.gh-pr]
+description = "Compact GitHub PR listing"
+match_command = "^gh\\s+pr\\s+"
+strip_ansi = true
+truncate_lines_at = 120
+max_lines = 30
+
+[filters.gh-issue]
+description = "Compact GitHub issue listing"
+match_command = "^gh\\s+issue\\s+"
+strip_ansi = true
+truncate_lines_at = 120
+max_lines = 30
+
+[filters.gh-run]
+description = "Compact GitHub Actions run output"
+match_command = "^gh\\s+run\\s+"
+strip_ansi = true
+strip_lines_matching = [
+  "^Refreshing ",
+]
+truncate_lines_at = 120
+max_lines = 30
